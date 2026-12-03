@@ -264,7 +264,8 @@ pub(crate) enum Warning {
     EboniteOutbreak,
     PitJawColony,
     ScrabNestingGrounds,
-    CoreCorruption
+    CoreCorruption,
+    HighGravity,
     
 }
 
@@ -289,6 +290,7 @@ impl Warning {
             Warning::PitJawColony => "Pit Jaw Colony",
             Warning::ScrabNestingGrounds => "Scrab Nesting Grounds",
             Warning::CoreCorruption => "Core Corruption",
+            Warning::HighGravity => "High Gravity",
         }
     }
 }

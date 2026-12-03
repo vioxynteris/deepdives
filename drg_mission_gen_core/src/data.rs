@@ -821,6 +821,7 @@ pub fn get_deep_dive_settings() -> &'static UDeepDiveSettings {
             EMissionWarning::WRN_RockInfestation,
             EMissionWarning::WRN_PitJawColony,
             EMissionWarning::WRN_ScrabNestingGrounds,
+            EMissionWarning::WRN_HeavyImpact,
         ],
     }
 }
@@ -1192,6 +1193,7 @@ pub enum EMissionWarning {                     // Annotated for Deep Dive warnin
     WRN_PitJawColony,                          // Pit Jaw Colony
     WRN_ScrabNestingGrounds,                   // Scrab Nesting Grounds
     WRN_CoreCorruption,
+    WRN_HeavyImpact,                           // High Gravity
 }
 
 impl EObjective {
@@ -1256,6 +1258,7 @@ impl EMissionWarning {
             EMissionWarning::WRN_Plague => [EObjective::OBJ_1st_Escort].as_slice(),
             EMissionWarning::WRN_NoOxygen => [EObjective::OBJ_1st_Salvage].as_slice(),
             EMissionWarning::WRN_PitJawColony => [EObjective::OBJ_1st_Facility].as_slice(),
+            EMissionWarning::WRN_HeavyImpact => [EObjective::OBJ_1st_DeepScan].as_slice(),
             EMissionWarning::WRN_CaveLeechDen => [
                 EObjective::OBJ_1st_PointExtraction,
                 EObjective::OBJ_1st_Facility,
@@ -1279,7 +1282,7 @@ impl EMissionWarning {
                 [EObjective::OBJ_1st_Facility, EObjective::OBJ_1st_Escort].as_slice()
             }
             EMissionWarning::WRN_CoreCorruption => {
-                [EObjective::OBJ_1st_Escort, EObjective::OBJ_1st_Facility].as_slice()
+                [EObjective::OBJ_1st_Facility, EObjective::OBJ_1st_Escort].as_slice()
             }
             _ => &[],
         }
@@ -1288,6 +1291,7 @@ impl EMissionWarning {
     pub fn is_banned_mutator(self, mutator: EMissionMutator) -> bool {
         match self {
             EMissionWarning::WRN_NoOxygen => [EMissionMutator::MMUT_OxygenRich].as_slice(),
+            EMissionWarning::WRN_HeavyImpact => [EMissionMutator::MMUT_LowGravity].as_slice(),
             EMissionWarning::WRN_InfestedEnemies => {
                 [EMissionMutator::MMUT_ExplosiveEnemies].as_slice()
             }

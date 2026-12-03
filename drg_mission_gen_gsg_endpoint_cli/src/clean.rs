@@ -218,6 +218,7 @@ pub(crate) fn map_warning(warnings: &[EMissionWarning]) -> Result<Option<Warning
                 EMissionWarning::WRN_PitJawColony => Warning::PitJawColony,
                 EMissionWarning::WRN_ScrabNestingGrounds => Warning::ScrabNestingGrounds,
                 EMissionWarning::WRN_CoreCorruption => Warning::CoreCorruption,
+                EMissionWarning::WRN_HeavyImpact => Warning::HighGravity,
             };
             Ok(Some(warning))
         }
